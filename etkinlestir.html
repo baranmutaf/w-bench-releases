@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- © 2026 Baran Mutaf. Tüm hakları saklıdır. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HqSvZcS+6tCuzcaA6eiMNMcGh2vctKQb+oj4lo50YZg='; style-src 'sha256-kIuorlJvPawQ3cctPQntiGF1eSHIEDXXnY6wR5F4E9k='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>W-bench · Katalog'u etkinleştir</title>
+<style>
+:root { color-scheme: light; --brand: #037c83; --brand-dark: #024d52; --accent: #ea303c; --ink: #1c1917; --muted: #57534e; --line: #e7e5e4; --bg: #f5f5f4; --warn-bg: #fffbeb; --warn-line: #fcd34d; --warn-ink: #78350f; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+header { background: var(--brand); color: #fff; padding: 14px 16px; border-bottom: 3px solid var(--accent); }
+header p { margin: 0 auto; max-width: 560px; font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+main { margin: 0 auto; max-width: 560px; padding: 28px 16px 40px; }
+h1 { font-size: 24px; line-height: 1.25; margin: 0 0 10px; }
+p { margin: 0 0 14px; }
+.durum { display: none; }
+html[data-durum="hazir"] .s-hazir, html[data-durum="gecersiz"] .s-gecersiz, html[data-durum="bos"] .s-bos, html[data-durum="cerceve"] .s-cerceve { display: block; }
+.ana { display: block; width: 100%; margin: 22px 0 10px; padding: 18px 20px; border: 0; border-radius: 10px; background: var(--brand); color: #fff; font: inherit; font-size: 20px; font-weight: 600; cursor: pointer; }
+.ana:hover { background: var(--brand-dark); }
+.ana:focus-visible, .ikinci:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.kucuk { font-size: 14px; color: var(--muted); }
+.indir { margin: 22px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.indir p { margin: 0; }
+a { color: var(--brand-dark); font-weight: 600; }
+details { margin: 18px 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+summary { cursor: pointer; font-weight: 600; }
+ol { margin: 10px 0 12px; padding-left: 22px; }
+.ikinci { padding: 8px 14px; border: 1px solid var(--brand); border-radius: 8px; background: #fff; color: var(--brand-dark); font: inherit; font-weight: 600; cursor: pointer; }
+.uyari { padding: 14px 16px; border: 1px solid var(--warn-line); border-radius: 10px; background: var(--warn-bg); color: var(--warn-ink); }
+.uyari h1 { color: var(--warn-ink); }
+#kopyalandi { margin-left: 10px; font-size: 14px; color: var(--muted); }
+footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header><p>W-bench</p></header>
+<main>
+  <noscript><p class="uyari">Bu sayfa için tarayıcıda JavaScript açık olmalı.</p></noscript>
+
+  <section class="durum s-hazir" aria-live="polite">
+    <h1>Katalog'u etkinleştir</h1>
+    <p>Bu bağlantı size özel. Düğmeye basınca W-bench açılır ve onay ister; onaylayın. Katalog birkaç saniyede iner.</p>
+    <button type="button" class="ana" id="etkinlestir">W-bench'te etkinleştir</button>
+    <p class="kucuk">Tarayıcı W-bench'i açmak için izin isterse “Aç”ı seçin.</p>
+
+    <div class="indir">
+      <p>W-bench kurulu değil mi? <a href="https://github.com/baranmutaf/w-bench-releases/releases/latest/download/W-bench-Setup.exe" rel="noreferrer">Önce indir</a></p>
+      <p class="kucuk">Kurduktan sonra size gönderilen bağlantıya yeniden tıklayın.</p>
+    </div>
+
+    <details>
+      <summary>Düğme çalışmadı mı?</summary>
+      <ol>
+        <li>Aşağıdaki düğmeyle bağlantıyı kopyalayın.</li>
+        <li>Klavyede Windows tuşu + R'ye basın.</li>
+        <li>Açılan Çalıştır kutusuna yapıştırıp Enter'a basın.</li>
+      </ol>
+      <button type="button" class="ikinci" id="kopyala">Bağlantıyı kopyala</button><span id="kopyalandi" role="status"></span>
+    </details>
+  </section>
+
+  <section class="durum s-gecersiz uyari" role="alert">
+    <h1>Bağlantı tanınmadı</h1>
+    <p>Bağlantı eksik ya da bozuk kopyalanmış olabilir. Size gelen mesajdaki bağlantının tamamına tıklayın.</p>
+    <p>Sorun sürerse bağlantıyı gönderen kişiden yenisini isteyin.</p>
+  </section>
+
+  <section class="durum s-bos">
+    <h1>Bağlantıyı yeniden açın</h1>
+    <p>Bu sayfa yalnız size gönderilen kişisel bağlantıyla çalışır. Güvenlik için anahtar, sayfa açılınca adres çubuğundan silinir; sayfayı yenilediyseniz ya da adresi elle yazdıysanız mesajdaki bağlantıya yeniden tıklayın.</p>
+    <div class="indir">
+      <p>W-bench kurulu değil mi? <a href="https://github.com/baranmutaf/w-bench-releases/releases/latest/download/W-bench-Setup.exe" rel="noreferrer">Önce indir</a></p>
+    </div>
+  </section>
+
+  <section class="durum s-cerceve uyari" role="alert">
+    <h1>Bu sayfa yalnız kendi sekmesinde açılır</h1>
+    <p>Mesajdaki bağlantıya doğrudan tıklayın.</p>
+  </section>
+
+  <footer class="kucuk">
+    <p>Anahtar bu sayfadan hiçbir yere gönderilmez: adresin # işaretinden sonraki kısmı tarayıcıdan sunucuya gitmez. Sayfa onu yalnız W-bench'i açmak için kullanır ve açılır açılmaz adres çubuğundan siler. Bu sayfa başka hiçbir adrese bağlanmaz.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  // 1) Anahtarı adresten al ve adres çubuğundan HEMEN sil (geçmişte, yer imlerinde kalmasın).
+  var raw = location.hash ? location.hash.slice(1) : "";
+  if (location.hash) {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* eski tarayıcı */ }
+  }
+  // 2) Başka bir sayfanın çerçevesinde açıldıysa hiçbir şey yapma.
+  if (window.top !== window.self) { root.setAttribute("data-durum", "cerceve"); return; }
+  // 3) Biçim: <32 onaltılık>:<64 onaltılık> (":" yüzde kodlu da gelebilir).
+  var key = null;
+  try { key = decodeURIComponent(raw).replace(/^\s+|\s+$/g, ""); } catch (e) { key = null; }
+  if (!raw) { root.setAttribute("data-durum", "bos"); return; }
+  if (key === null || !/^[0-9a-fA-F]{32}:[0-9a-fA-F]{64}$/.test(key)) { root.setAttribute("data-durum", "gecersiz"); return; }
+  var link = "wbench://katalog-anahtari#" + key.toLowerCase();
+  raw = ""; key = null;
+  root.setAttribute("data-durum", "hazir");
+  // 4) W-bench yalnız düğmeyle açılır (kendiliğinden değil). Bağlantı sayfaya yazılmaz.
+  document.getElementById("etkinlestir").addEventListener("click", function () { window.location.href = link; });
+  document.getElementById("kopyala").addEventListener("click", function () {
+    var note = document.getElementById("kopyalandi");
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { note.textContent = "Bu tarayıcı kopyalamaya izin vermedi."; return; }
+    navigator.clipboard.writeText(link).then(
+      function () { note.textContent = "Kopyalandı."; },
+      function () { note.textContent = "Kopyalanamadı; düğmeyi yeniden deneyin."; }
+    );
+  });
+})();
+</script>
+</body>
+</html>
